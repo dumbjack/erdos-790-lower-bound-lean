@@ -1,0 +1,86 @@
+version: v0.4
+project:
+  name: Erdős Problem 790 — Sum-Free Subsets Lower Bound (l(n) / √n → ∞ and CKS75 Lower Bound)
+  description: Lean 4 formalization by Gemini Neon of Erdos790.erdos_790.parts.ii
+    and Erdos790.erdos_790.variants.lower_bound from google-deepmind/formal-conjectures,
+    proving l(n) / √n → ∞ and √(n log n / log log n) ≪ l(n) via Samuel Korsky's sharper
+    bound l(n) ≥ c · n / (log n)² using binary index partitioning, dyadic bin forbidding,
+    and a finite weighted powerset expectation argument.
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.NT
+  - math.CO
+  msc2020:
+  - 11B75
+  - 11B13
+sources:
+- title: On sum-free subsequences
+  authors:
+  - S. L. G. Choi
+  - János Komlós
+  - Endre Szemerédi
+  location: Trans. Amer. Math. Soc. 212 (1975), 307–313 ([CKS75])
+  type: paper
+  relationship: formalizes
+  note: Proves l(n) ≫ √(n log n / log log n) and hence l(n) / √n → ∞.
+- title: Large sum-free subsets of sets of integers (and Erdős Problem 790 lower bound notes)
+  authors:
+  - Samuel Korsky
+  location: https://www.erdosproblems.com/790
+  type: other
+  relationship: formalizes
+  note: Elementary proof of the sharper bound l(n) ≫ n / (log n)² via binary index
+    partitioning, dyadic bin forbidding, and a finite weighted powerset expectation,
+    which directly implies both target theorems.
+- title: google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/790.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/790.lean
+  type: other
+  relationship: adapts
+  note: 'Source of the target statements: Erdos790.erdos_790.parts.ii and Erdos790.erdos_790.variants.lower_bound.'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/790.lean
+  relationship: adapts
+  note: Adapted Erdos790.DistinctSubsetSumFree, Erdos790.Guarantees, Erdos790.l,
+    Erdos790.erdos_790.parts.ii, and Erdos790.erdos_790.variants.lower_bound.
+status:
+  scope: Lean 4 formalization by Gemini Neon of Erdos790.erdos_790.parts.ii and
+    Erdos790.erdos_790.variants.lower_bound from google-deepmind/formal-conjectures.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development, debugging, and verification
+    tool_setup: Lean 4.36.0 with Mathlib, Lake, standalone lean -o re-compilation,
+      axiom checks, and pp.all statement parity checks.
+  notes: Formalized by Gemini Neon under the direction of 洪浩淼 (Hong Haomiao, @dumbjack),
+    who maintains this repository. No independent human review of the proof is claimed.
+review:
+  status: agent-reviewed
+  notes: Independent Lean 4.36.0 re-compilation (lake env lean -o and lake build Challenge
+    Solution), axiom checks, and pp.all target type parity checks passed. No independent
+    human review is claimed.
+alignment:
+  namespace: Erdos790
+  statements:
+  - name: erdos_790.parts.ii
+    status: exact
+    note: Target declaration checked against FormalConjectures/ErdosProblems/790.lean.
+  - name: erdos_790.variants.lower_bound
+    status: exact
+    note: Target declaration checked against FormalConjectures/ErdosProblems/790.lean.

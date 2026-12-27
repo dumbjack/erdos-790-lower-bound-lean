@@ -1,0 +1,9 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos790.erdos_790.parts.ii",
+    "Erdos790.erdos_790.variants.lower_bound"
+  ],
+  "enable_nanoda": false
+}
